@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món quà gửi tặng đến Anh Chị - Pham A Nam</title>
+  <meta name="description" content="Món quà gửi tặng đến Anh Chị - Chúc Anh Chị thêm thành công trên con đường phía trước. Kính gửi Anh Chị Pham A Nam từ Ngân Đỗ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #FDF9F2;
+      --cream-warm: #FAF2E4;
+      --cream-card: #FFFDF8;
+      --gold-primary: #C59B38;
+      --gold-bright: #D9B35C;
+      --gold-soft: #F4E4BC;
+      --gold-deep: #96711E;
+      --brown-ink: #3B261D;
+      --brown-body: #5A3E31;
+      --brown-muted: #7A5C4D;
+      --border-gold: rgba(197, 155, 56, 0.34);
+      --shadow-warm: 0 18px 46px rgba(59, 38, 29, 0.10);
+      --shadow-soft: 0 10px 28px rgba(59, 38, 29, 0.08);
+      --font-scale: 1;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(18px * var(--font-scale));
+      background-color: var(--cream-bg);
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+      color: var(--brown-body);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(244, 228, 188, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 35%, rgba(217, 179, 92, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(244, 228, 188, 0.40) 0%, transparent 48%),
+        var(--cream-bg);
+      line-height: 1.78;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* 4D Floating Golden Dust Canvas */
+    #bokeh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    /* Welcome Overlay */
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 249, 232, 0.96) 0%, rgba(246, 234, 206, 0.98) 55%, rgba(232, 212, 169, 0.99) 100%);
+      transition: opacity 0.95s ease, transform 0.95s ease, visibility 0.95s ease;
+    }
+
+    #welcome-overlay.is-opening {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    #welcome-overlay.is-hidden {
+      display: none !important;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(160deg, rgba(255, 253, 248, 0.97) 0%, rgba(250, 242, 228, 0.96) 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 30px;
+      padding: 46px 34px 42px;
+      text-align: center;
+      box-shadow:
+        0 28px 80px rgba(59, 38, 29, 0.18),
+        0 0 0 8px rgba(255, 253, 248, 0.6),
+        inset 0 0 0 1px rgba(197, 155, 56, 0.35);
+      overflow: hidden;
+    }
+
+    .welcome-card::before,
+    .welcome-card::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border: 2px solid rgba(197, 155, 56, 0.38);
+      pointer-events: none;
+    }
+
+    .welcome-card::before {
+      top: 14px;
+      left: 14px;
+      border-right: none;
+      border-bottom: none;
+      border-top-left-radius: 18px;
+    }
+
+    .welcome-card::after {
+      bottom: 14px;
+      right: 14px;
+      border-left: none;
+      border-top: none;
+      border-bottom-right-radius: 18px;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      background: radial-gradient(circle at 35% 30%, #F8E8BA 0%, #D9B35C 48%, #9F7620 100%);
+      color: #FFFDF8;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(150, 113, 30, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.5);
+    }
+
+    .welcome-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+
+    .welcome-recipient {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--brown-ink);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.22rem, 2.8vw, 1.62rem);
+      font-weight: 600;
+      color: var(--brown-ink);
+      line-height: 1.48;
+      margin: 0 auto 24px;
+      max-width: 580px;
+    }
+
+    .welcome-divider {
+      width: 110px;
+      height: 2px;
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .welcome-note {
+      font-size: 0.94rem;
+      color: var(--brown-muted);
+      margin-bottom: 28px;
+    }
+
+    #open-gift-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #B58724 0%, #D9B35C 48%, #A97C1F 100%);
+      color: #FFFDF8;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 14px 34px rgba(150, 113, 30, 0.36);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #open-gift-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(150, 113, 30, 0.45);
+    }
+
+    #open-gift-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .welcome-sender {
+      margin-top: 22px;
+      font-size: 0.88rem;
+      color: var(--brown-muted);
+    }
+
+    /* Sticky Top Navigation & Utility Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(253, 249, 242, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 4px 20px rgba(59, 38, 29, 0.05);
+    }
+
+    .topbar-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown-ink);
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .loc-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .loc-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .loc-nav a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brown-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+
+    .loc-nav a:hover,
+    .loc-nav a.active {
+      color: var(--brown-ink);
+      background: var(--gold-soft);
+      border-color: rgba(197, 155, 56, 0.45);
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .font-btn,
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(197, 155, 56, 0.55);
+      background: #FFFDF8;
+      color: var(--brown-ink);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+
+    .font-btn {
+      min-width: 38px;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 0.82rem;
+    }
+
+    .font-btn:hover,
+    .music-btn:hover {
+      background: var(--gold-soft);
+    }
+
+    .music-btn {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(135deg, #F8E8BA 0%, #ECD189 100%);
+      border-color: var(--gold-primary);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 14px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-deep);
+    }
+
+    .music-btn.playing .eq-bars span {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* Main Content Container */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: 64px;
+    }
+
+    .loc-section {
+      position: relative;
+      padding: 78px 20px;
+      scroll-margin-top: 64px;
+    }
+
+    .loc-section.alt-bg {
+      background: linear-gradient(180deg, rgba(250, 242, 228, 0.78) 0%, rgba(253, 249, 242, 0.65) 100%);
+      border-top: 1px solid rgba(197, 155, 56, 0.18);
+      border-bottom: 1px solid rgba(197, 155, 56, 0.18);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: rgba(244, 228, 188, 0.72);
+      border: 1px solid rgba(197, 155, 56, 0.42);
+      border-radius: 999px;
+      padding: 6px 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--brown-ink);
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--brown-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .gold-rule {
+      width: 88px;
+      height: 3px;
+      margin: 18px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LOC 1: Hero & Radiant Portrait */
+    .hero-section {
+      position: relative;
+      padding: 96px 20px 84px;
+      overflow: hidden;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      background: url('assets/images/cover.jpg') center 28% / cover no-repeat;
+      opacity: 0.16;
+      filter: blur(2px) saturate(0.9);
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(253, 249, 242, 0.86) 0%, rgba(250, 242, 228, 0.82) 55%, rgba(253, 249, 242, 0.98) 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      color: var(--brown-ink);
+      line-height: 1.32;
+      margin-bottom: 18px;
+    }
+
+    .hero-name-tag {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 16px;
+      border-bottom: 2px solid rgba(197, 155, 56, 0.45);
+      padding-bottom: 4px;
+    }
+
+    .hero-copy p {
+      font-size: 1.02rem;
+      color: var(--brown-body);
+      margin-bottom: 16px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #B58724 0%, #D9B35C 52%, #A97C1F 100%);
+      color: #FFFDF8;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 12px 26px rgba(150, 113, 30, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(150, 113, 30, 0.36);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-primary);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--brown-ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.22s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .portrait-frame {
+      position: relative;
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #FFFDF8 0%, #F5E6C2 55%, #DFC072 100%);
+      box-shadow: var(--shadow-warm), 0 0 0 1px rgba(197, 155, 56, 0.38);
+      transition: transform 0.35s ease;
+    }
+
+    .portrait-frame:hover {
+      transform: translateY(-4px) rotateX(1deg);
+    }
+
+    .portrait-inner {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #FFFDF8;
+      aspect-ratio: 1 / 1;
+      background: var(--cream-warm);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      cursor: zoom-in;
+    }
+
+    .portrait-caption {
+      text-align: center;
+      padding: 12px 8px 4px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brown-ink);
+    }
+
+    /* LOC 2: Journey & Proud Milestones */
+    .journey-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .info-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-warm);
+      border-color: rgba(197, 155, 56, 0.65);
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--brown-ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .info-card p,
+    .info-card li {
+      font-size: 0.96rem;
+      color: var(--brown-body);
+    }
+
+    .info-card ul {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-card ul li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .info-card ul li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold-primary);
+      font-size: 0.9rem;
+    }
+
+    .quote-banner {
+      position: relative;
+      background: linear-gradient(135deg, #3B261D 0%, #523528 55%, #3B261D 100%);
+      color: #FDF7E8;
+      border-radius: 26px;
+      padding: 36px 32px;
+      text-align: center;
+      border: 1.5px solid rgba(217, 179, 92, 0.55);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.95rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.46;
+      color: #FCECC2;
+      max-width: 820px;
+      margin: 0 auto 12px;
+    }
+
+    .quote-banner cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      color: rgba(253, 247, 232, 0.82);
+    }
+
+    /* LOC 3: Passions, Culture & Inspiration */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .story-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .story-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--cream-warm);
+    }
+
+    .story-media.portrait-focus img {
+      object-position: center 22%;
+    }
+
+    .story-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      cursor: zoom-in;
+      transition: transform 0.45s ease;
+    }
+
+    .story-card:hover .story-media img {
+      transform: scale(1.04);
+    }
+
+    .story-body {
+      padding: 22px 22px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-body h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--brown-ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .story-body p {
+      font-size: 0.94rem;
+      color: var(--brown-body);
+    }
+
+    .story-highlight {
+      margin-top: 28px;
+      background: #FFFDF8;
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 0 18px 18px 0;
+      padding: 22px 26px;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.98rem;
+      color: var(--brown-ink);
+    }
+
+    /* LOC 4: Smart Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .gallery-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .gallery-card.wide-card {
+      grid-column: span 2;
+    }
+
+    .gallery-img-wrap {
+      overflow: hidden;
+      background: var(--cream-warm);
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-img-wrap.ratio-portrait {
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-img-wrap.ratio-cover {
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      cursor: zoom-in;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.035);
+    }
+
+    .gallery-caption {
+      padding: 15px 18px 18px;
+    }
+
+    .gallery-date {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--brown-ink);
+    }
+
+    /* Smart Art-Frame Card for lower-res (< 1000px original width) vintage/event photos */
+    .art-frame-card {
+      grid-column: 1 / -1;
+      max-width: 480px;
+      width: 100%;
+      margin: 8px auto 4px;
+      padding: 18px;
+      background: linear-gradient(155deg, #FFFDF8 0%, #F7EDD7 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 18px;
+      box-shadow:
+        0 18px 44px rgba(59, 38, 29, 0.14),
+        inset 0 0 0 1px rgba(197, 155, 56, 0.4);
+      transition: transform 0.28s ease;
+    }
+
+    .art-frame-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .art-frame-mat {
+      padding: 12px;
+      background: #FDF8EE;
+      border: 1px solid rgba(197, 155, 56, 0.55);
+      box-shadow: inset 0 2px 10px rgba(59, 38, 29, 0.08);
+    }
+
+    .art-frame-mat img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: zoom-in;
+      border: 1px solid rgba(59, 38, 29, 0.12);
+    }
+
+    .art-frame-badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      background: rgba(244, 228, 188, 0.8);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .art-frame-card .gallery-caption {
+      text-align: center;
+      padding: 8px 6px 2px;
+    }
+
+    /* LOC 5: Heartfelt Blessing Letter */
+    .letter-card {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      background: linear-gradient(170deg, #FFFDF9 0%, #FAF2E3 100%);
+      border: 2px solid rgba(197, 155, 56, 0.55);
+      border-radius: 30px;
+      padding: 50px 44px;
+      box-shadow: var(--shadow-warm), inset 0 0 0 10px rgba(255, 253, 248, 0.55);
+    }
+
+    .letter-opening {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--brown-ink);
+      margin-bottom: 20px;
+    }
+
+    .letter-card p {
+      font-size: 1.02rem;
+      color: var(--brown-body);
+      margin-bottom: 16px;
+    }
+
+    .poem-box {
+      margin: 26px 0;
+      padding: 26px 24px;
+      border-radius: 20px;
+      background: rgba(244, 228, 188, 0.34);
+      border: 1px dashed rgba(197, 155, 56, 0.65);
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brown-ink);
+      line-height: 1.72;
+    }
+
+    .signature-block {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(197, 155, 56, 0.35);
+      text-align: right;
+    }
+
+    .signature-label {
+      font-size: 0.9rem;
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    .signature-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown-ink);
+      margin-top: 4px;
+    }
+
+    .signature-phone {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      text-decoration: none;
+    }
+
+    /* LOC 6: Connect & Sender Card */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .connect-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .connect-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: radial-gradient(circle at 35% 30%, #FCECC2 0%, #D9B35C 100%);
+      color: var(--brown-ink);
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(150, 113, 30, 0.25);
+    }
+
+    .connect-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--brown-ink);
+      margin-bottom: 10px;
+    }
+
+    .connect-card p {
+      font-size: 0.96rem;
+      color: var(--brown-muted);
+      margin-bottom: 22px;
+      max-width: 340px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .sender-highlight {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--brown-ink);
+      margin-bottom: 4px;
+    }
+
+    .sender-tel {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 18px;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 34px 20px 44px;
+      text-align: center;
+      background: #3B261D;
+      color: #F5E8CE;
+      border-top: 2px solid var(--gold-primary);
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    footer .footer-small {
+      font-size: 0.8rem;
+      color: rgba(245, 232, 206, 0.72);
+    }
+
+    /* Lightbox Modal */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(26, 16, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox.open {
+      display: flex;
+    }
+
+    .lb-inner {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lb-inner img {
+      max-height: 76vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 2px solid rgba(217, 179, 92, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lb-caption {
+      color: #FDF7E8;
+      text-align: center;
+      font-size: 0.96rem;
+      max-width: 720px;
+      line-height: 1.55;
+    }
+
+    .lb-close,
+    .lb-nav {
+      position: fixed;
+      border: 1px solid rgba(244, 228, 188, 0.5);
+      background: rgba(59, 38, 29, 0.85);
+      color: #FDF7E8;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .lb-close:hover,
+    .lb-nav:hover {
+      background: var(--gold-primary);
+      color: #2B1A12;
+    }
+
+    .lb-close {
+      top: 18px;
+      right: 18px;
+    }
+
+    .lb-prev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .portrait-frame {
+        max-width: 340px;
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-card.wide-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
+      .topbar-brand {
+        font-size: 1rem;
+      }
+
+      .loc-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 2px;
+        padding-top: 2px;
+      }
+
+      .loc-nav a {
+        font-size: 0.72rem;
+        padding: 5px 8px;
+      }
+
+      .font-btn {
+        min-width: 34px;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 0.76rem;
+      }
+
+      .music-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 0.72rem;
+      }
+
+      .music-label {
+        display: none;
+      }
+
+      main {
+        padding-top: 86px;
+      }
+
+      .loc-section {
+        padding: 56px 16px;
+        scroll-margin-top: 88px;
+      }
+
+      .hero-section {
+        padding: 58px 16px 56px;
+      }
+
+      .welcome-card {
+        padding: 34px 20px 30px;
+        border-radius: 24px;
+      }
+
+      .journey-layout,
+      .story-grid,
+      .gallery-grid,
+      .connect-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card.wide-card {
+        grid-column: span 1;
+      }
+
+      .art-frame-card {
+        padding: 12px;
+      }
+
+      .art-frame-mat {
+        padding: 8px;
+      }
+
+      .letter-card {
+        padding: 32px 22px;
+        border-radius: 22px;
+      }
+
+      .quote-banner {
+        padding: 28px 20px;
+      }
+
+      .lb-nav {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+      }
+
+      .lb-prev {
+        left: 26%;
+      }
+
+      .lb-next {
+        right: 26%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle 4D Golden Bokeh Background -->
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background English Audio: Mary's Boy Child -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/marys-boy-child.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="welcome-card">
+      <div class="seal-badge" aria-hidden="true">NP</div>
+      <p class="welcome-eyebrow">Thiệp Quà Tặng Cảm Xúc • 6 Trang Lộc</p>
+      <p class="welcome-recipient">Kính gửi Anh Chị Pham A Nam</p>
+      <h2 id="welcome-heading" class="welcome-title">
+        Món quà gửi tặng đến Anh Chị - Chúc Anh Chị thêm thành công trên con đường phía trước
+      </h2>
+      <div class="welcome-divider" aria-hidden="true"></div>
+      <p class="welcome-note">
+        Hãy chạm nút bên dưới để mở thiệp kỷ niệm ấm áp cùng giai điệu <em>"Mary's Boy Child"</em>.
+      </p>
+      <button id="open-gift-btn" type="button">
+        <span>Chạm Để Mở Món Quà</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+      <p class="welcome-sender">Trân trọng gửi tặng: <strong>Ngân Đỗ — 0902.65.2225</strong></p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation & Accessibility Bar -->
+  <header class="topbar" aria-label="Thanh điều hướng chính">
+    <a href="#loc-1" class="topbar-brand">Quà Tặng Anh Chị</a>
+    <nav class="loc-nav" aria-label="Điều hướng 6 Trang Lộc">
+      <a href="#loc-1" class="active">Lộc 1</a>
+      <a href="#loc-2">Lộc 2</a>
+      <a href="#loc-3">Lộc 3</a>
+      <a href="#loc-4">Lộc 4</a>
+      <a href="#loc-5">Lộc 5</a>
+      <a href="#loc-6">Lộc 6</a>
+    </nav>
+    <div class="utility-controls">
+      <button id="font-dec" class="font-btn" type="button" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A-</button>
+      <button id="font-inc" class="font-btn" type="button" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
+      <button id="music-toggle" class="music-btn" type="button" title="Bật/Tắt nhạc nền Mary's Boy Child" aria-label="Bật hoặc tắt nhạc nền">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="music-label">Mary's Boy Child</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TRANG LỘC 1: Chào Đón & Chân Dung Tỏa Sáng -->
+    <section id="loc-1" class="loc-section hero-section">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <span class="loc-pill">✦ Trang Lộc 1 • Đại Cát Đại Lợi</span>
+          <div class="hero-name-tag">Anh Chị Pham A Nam</div>
+          <h1>Món quà gửi tặng đến Anh Chị - Chúc Anh Chị thêm thành công trên con đường phía trước</h1>
+          <p>
+            Trang quà tặng nhỏ này lưu giữ những dấu ấn đẹp đẽ trong hành trình hơn 17 năm xây dựng sự nghiệp,
+            vun đắp tổ ấm bình an và lan tỏa năng lượng tích cực đến mọi người xung quanh của Anh Chị Pham A Nam.
+          </p>
+          <p>
+            Mỗi tấm hình, mỗi dòng chia sẻ đều được chọn lọc chân thực và trân trọng từ trang Facebook cá nhân của Anh Chị —
+            như một lời tri ân giản dị, chúc Anh Chị vững tâm tiến bước và ngày càng rực rỡ trên chặng đường phía trước.
+          </p>
+          <div class="hero-actions">
+            <a href="#loc-4" class="btn-gold">Xem Khoảnh Khắc Đáng Nhớ</a>
+            <a href="#loc-5" class="btn-outline">Đọc Lời Chúc Tri Ân</a>
+          </div>
+        </div>
+        <div class="reveal visible">
+          <figure class="portrait-frame">
+            <div class="portrait-inner">
+              <img
+                src="assets/images/avatar.jpg"
+                alt="Chân dung Anh Chị Pham A Nam rạng rỡ giữa rừng cao su xanh mát"
+                class="lightbox-item"
+                data-caption="Chân dung rạng rỡ của Anh Chị Pham A Nam giữa rừng cao su xanh mát (18/06/2021)"
+              />
+            </div>
+            <figcaption class="portrait-caption">Chân dung tỏa sáng • Anh Chị Pham A Nam</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG LỘC 2: Dấu Ấn & Hành Trình Đáng Tự Hào -->
+    <section id="loc-2" class="loc-section alt-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="loc-pill">✦ Trang Lộc 2 • Hành Trình Kiến Tạo</span>
+          <h2 class="section-title">Dấu Ấn &amp; Hành Trình Đáng Tự Hào</h2>
+          <p class="section-subtitle">
+            Từ cội nguồn Bình Long đến hành trình hơn 17 năm bền bỉ đồng hành cùng doanh nghiệp và nông sản Việt Nam.
+          </p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="journey-layout">
+          <article class="info-card reveal">
+            <span class="card-kicker">Sự Nghiệp &amp; Bản Lĩnh Dẫn Đường</span>
+            <h3>Công Ty TNHH SX-TM Bao Bì Nam Phương</h3>
+            <p>
+              Từ năm <strong>2009 đến nay</strong>, Anh Chị đã kiên định chèo lái Bao Bì Nam Phương suốt hơn 17 năm —
+              đánh dấu cột mốc đáng tự hào <strong>Lễ kỷ niệm 15 năm thành lập (10/2024)</strong> cùng hai cơ sở sản xuất:
+            </p>
+            <ul>
+              <li>Xưởng 1: 12/2 ấp 2, Xã Xuân Thới Sơn, Huyện Hóc Môn, TP.HCM</li>
+              <li>Xưởng 2: Cụm công nghiệp Hoàng Gia, Đường số 8, ấp Mới 2, Xã Mỹ Hạnh Nam, Long An</li>
+              <li>Dây chuyền sản xuất hiện đại, in ấn sắc nét, bế chính xác và giao hàng đúng tiến độ</li>
+            </ul>
+          </article>
+
+          <article class="info-card reveal">
+            <span class="card-kicker">Cội Nguồn &amp; Tinh Thần Học Hỏi</span>
+            <h3>Từ Bình Long đến Cộng Đồng Doanh Nhân #CEO #SG05</h3>
+            <p>
+              Từng gắn bó với mái trường <strong>THPT Bình Long</strong> (quê hương Bình Long, Bình Phước),
+              nay lập nghiệp và phát triển vững vàng tại <strong>TP. Hồ Chí Minh</strong>. Anh Chị luôn giữ trọn
+              tinh thần cầu tiến và không ngừng mở rộng tri thức:
+            </p>
+            <ul>
+              <li>Tham gia Ban liên lạc lớp <strong>#CEO #SG05</strong>, góp mặt tại <strong>NEXT Forum 2026</strong></li>
+              <li>Châm ngôn năm 2025: <em>“Nam Phương đã có ước mơ có tính toán”</em></li>
+              <li>Luôn biết ơn đối tác, khách hàng, thầy cô và bạn bè đồng hành</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="quote-banner reveal">
+          <blockquote>
+            “Khi Nông sản Việt nâng tầm, bao bì cũng phải đi cùng một bước — đẹp vừa đủ, chắc vừa đủ, chi phí hợp lý và tốc độ đáp ứng tốt.”
+          </blockquote>
+          <cite>— Chia sẻ tâm huyết từ trang cá nhân Anh Chị Pham A Nam • 9 năm không ngừng học hỏi và nâng cấp bản thân</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG LỘC 3: Đam Mê, Sở Thích & Nguồn Cảm Hứng -->
+    <section id="loc-3" class="loc-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="loc-pill">✦ Trang Lộc 3 • Năng Lượng Tích Cực</span>
+          <h2 class="section-title">Đam Mê, Sở Thích &amp; Nguồn Cảm Hứng</h2>
+          <p class="section-subtitle">
+            Những niềm vui đời thường, tinh thần sẻ chia và văn hóa gắn kết đầy yêu thương bên gia đình, đồng đội và cộng đồng.
+          </p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card reveal">
+            <div class="story-media">
+              <img
+                src="assets/images/cover.jpg"
+                alt="Gia đình ấm áp của Anh Chị dạo chơi bên khu vườn xanh"
+                class="lightbox-item"
+                data-caption="Tổ ấm hạnh phúc gắn kết từ ngày 13/01/2008 — những phút giây dạo chơi thanh bình bên gia đình (07/01/2020)"
+              />
+            </div>
+            <div class="story-body">
+              <span class="card-kicker">Tổ Ấm Bình An</span>
+              <h3>Gia Đình Là Điểm Tựa Vững Chắc</h3>
+              <p>
+                Bên cạnh công việc bận rộn, gia đình gắn bó từ <strong>13/01/2008</strong> luôn là nguồn năng lượng ấm áp,
+                mang đến những chuyến đi chơi giản dị và nụ cười rạng rỡ mỗi ngày.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-media portrait-focus">
+              <img
+                src="assets/images/moment-05.jpg"
+                alt="Chuyến đi Đà Lạt giữa núi rừng xanh mát"
+                class="lightbox-item"
+                data-caption="2 ngày đi Đà Lạt — phút giây thư thái, tái tạo năng lượng giữa thiên nhiên xanh mát (16/03/2025)"
+              />
+            </div>
+            <div class="story-body">
+              <span class="card-kicker">Yêu Thiên Nhiên</span>
+              <h3>Những Chuyến Đi Tái Tạo Năng Lượng</h3>
+              <p>
+                Những ngày dạo bước giữa mây trời và núi rừng Đà Lạt xanh mát giúp cân bằng cuộc sống,
+                lưu giữ thêm nhiều kỷ niệm đẹp cùng những người bạn đồng hành thân thiết.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-media">
+              <img
+                src="assets/images/moment-06.jpg"
+                alt="Hoạt động thiện nguyện trao tặng xe đạp cho các em học sinh"
+                class="lightbox-item"
+                data-caption="Hành trình sẻ chia yêu thương — trao tặng xe đạp và quà đến các em học sinh (11/01/2025)"
+              />
+            </div>
+            <div class="story-body">
+              <span class="card-kicker">Trách Nhiệm Cộng Đồng</span>
+              <h3>Lan Tỏa Yêu Thương &amp; Sự Chân Thành</h3>
+              <p>
+                Từ những chiếc xe đạp trao tay các em học sinh đến việc đồng hành cùng sản phẩm OCOP địa phương,
+                mỗi hành động đều đong đầy tinh thần nhân ái và gắn kết bền lâu.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="story-highlight reveal">
+          <strong>Văn hóa Nam Phương qua chia sẻ của Anh Chị (Team Building 11/06/2026):</strong><br />
+          <em>“Làm việc cùng nhau bằng trách nhiệm — vui chơi cùng nhau bằng sự gắn kết — và trưởng thành cùng nhau bằng niềm tin. Một hành trình mới, một khát vọng mới.”</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG LỘC 4: Những Khoảnh Khắc Đáng Nhớ -->
+    <section id="loc-4" class="loc-section alt-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="loc-pill">✦ Trang Lộc 4 • Bộ Sưu Tập Đã Làm Nét</span>
+          <h2 class="section-title">Những Khoảnh Khắc Đáng Nhớ</h2>
+          <p class="section-subtitle">
+            Toàn bộ hình ảnh gốc độ phân giải cao đã được khử mờ, cân bằng ánh sáng và nâng nét tự nhiên. Chạm vào từng ảnh để xem lớn.
+          </p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Featured HD Landscape: Team Building Beach Arch -->
+          <figure class="gallery-card wide-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-01.jpg"
+                alt="Team Building 2026 trên bãi biển RACE TO THE TOP của Bao Bì Nam Phương"
+                class="lightbox-item"
+                data-caption="Team Building 2026 trên bãi biển — Khí thế 'RACE TO THE TOP' cùng đại gia đình Nam Phương (11/06/2026)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">11/06/2026</span>
+              <p>Team Building 2026 — “Bình Minh Mới, Khát Vọng Mới” cùng đại gia đình Nam Phương.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Portrait Photo: Da Lat -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap ratio-portrait">
+              <img
+                src="assets/images/moment-05.jpg"
+                alt="Khoảnh khắc Đà Lạt xanh mát"
+                class="lightbox-item"
+                data-caption="2 ngày thư thái tại Đà Lạt — Nụ cười bình yên giữa núi rừng xanh mát (16/03/2025)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">16/03/2025</span>
+              <p>2 ngày thư thái tại Đà Lạt giữa núi rừng xanh mát.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Drone Formation NP Nam Phuong -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-02.jpg"
+                alt="Góc flycam xếp chữ NP NAM PHUONG trên bãi biển"
+                class="lightbox-item"
+                data-caption="Góc flycam ấn tượng — Tập thể xếp chữ 'NP NAM PHUONG' gắn kết trên bãi biển (11/06/2026)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">11/06/2026</span>
+              <p>Góc flycam ấn tượng — Tập thể xếp chữ “NP NAM PHUONG”.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Factory Gathering -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-03.jpg"
+                alt="Tập thể Xưởng Bao Bì Nam Phương rạng rỡ trước ngày khởi hành"
+                class="lightbox-item"
+                data-caption="Tập thể Bao Bì Nam Phương rạng rỡ bên biểu ngữ 'BÌNH MINH MỚI – KHÁT VỌNG MỚI' (11/06/2026)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">11/06/2026</span>
+              <p>Tập thể xưởng với biểu ngữ “Bình Minh Mới – Khát Vọng Mới”.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Gala Tri An Nguoi Khai Sang -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-04.jpg"
+                alt="Gala Tri ân người khai sáng cùng cộng đồng nữ doanh nhân"
+                class="lightbox-item"
+                data-caption="Gala 'Tri ân người khai sáng' — Kết nối và tỏa sáng cùng cộng đồng nữ doanh nhân (15/05/2025)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">15/05/2025</span>
+              <p>Gala “Tri ân người khai sáng” cùng cộng đồng nữ doanh nhân.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Charity Event -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-06.jpg"
+                alt="Trao tặng xe đạp và quà cho học sinh"
+                class="lightbox-item"
+                data-caption="Hành trình sẻ chia yêu thương — Trao tặng xe đạp và quà đến các em học sinh (11/01/2025)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">11/01/2025</span>
+              <p>Hành trình sẻ chia — Trao tặng xe đạp cho các em học sinh.</p>
+            </figcaption>
+          </figure>
+
+          <!-- MEET MORE Vietnamese Coffee -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-07.jpg"
+                alt="Gặp gỡ và kết nối doanh nghiệp tại MEET MORE Cà phê Nông sản Việt"
+                class="lightbox-item"
+                data-caption="Gặp gỡ và kết nối doanh nghiệp tại MEET MORE — Cà phê Nông sản Việt (29/11/2024)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">29/11/2024</span>
+              <p>Giao lưu kết nối cùng MEET MORE — Cà phê Nông sản Việt.</p>
+            </figcaption>
+          </figure>
+
+          <!-- OCOP Hoc Mon -->
+          <figure class="gallery-card reveal">
+            <div class="gallery-img-wrap">
+              <img
+                src="assets/images/moment-09.jpg"
+                alt="Đồng hành cùng Câu lạc bộ OCOP Hóc Môn"
+                class="lightbox-item"
+                data-caption="Đồng hành cùng Câu lạc bộ OCOP Hóc Môn — Chung tay nâng tầm nông sản Việt (12/10/2024)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">12/10/2024</span>
+              <p>Đồng hành cùng Câu lạc bộ OCOP Hóc Môn nâng tầm nông sản Việt.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Family Cover Collage -->
+          <figure class="gallery-card wide-card reveal">
+            <div class="gallery-img-wrap ratio-cover">
+              <img
+                src="assets/images/cover.jpg"
+                alt="Khoảnh khắc gia đình ấm áp bên khu vườn và hồ nước"
+                class="lightbox-item"
+                data-caption="Khoảnh khắc gia đình ấm áp dạo chơi bên vườn cây và hồ nước thanh bình (07/01/2020)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-date">07/01/2020</span>
+              <p>Khoảnh khắc gia đình ấm áp — điểm tựa yêu thương qua năm tháng.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Smart Art-Frame for moment-08.jpg (original width 960px < 1000px, upscaled 2x) -->
+          <figure class="art-frame-card reveal">
+            <div class="art-frame-mat">
+              <img
+                src="assets/images/moment-08.jpg"
+                alt="Dấu ấn Họp mặt Doanh nghiệp Đức Hòa Kỷ niệm 20 năm Ngày Doanh nhân Việt Nam"
+                class="lightbox-item"
+                data-caption="Dấu ấn Họp mặt Doanh nghiệp Đức Hòa — Kỷ niệm 20 năm Ngày Doanh nhân Việt Nam (12/10/2024)"
+              />
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="art-frame-badge">Khung Tranh Kỷ Niệm • Đã Tăng Nét 2x</span>
+              <br />
+              <span class="gallery-date">12/10/2024</span>
+              <p>Họp mặt Doanh nghiệp Đức Hòa — Kỷ niệm 20 năm Ngày Doanh nhân Việt Nam (13/10/2004 – 13/10/2024).</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG LỘC 5: Lời Chúc Thành Công & Tri Ân Chân Thành -->
+    <section id="loc-5" class="loc-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="loc-pill">✦ Trang Lộc 5 • Tâm Tình Tri Ân</span>
+          <h2 class="section-title">Lời Chúc Thành Công &amp; Tri Ân Chân Thành</h2>
+          <p class="section-subtitle">
+            Những lời chúc ấm áp nhất gửi đến Anh Chị nhân chặng đường mới đầy tin yêu và khát vọng.
+          </p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <article class="letter-card reveal">
+          <p class="letter-opening">Anh Chị Pham A Nam kính mến,</p>
+          <p>
+            Giữa nhịp sống hối hả của thương trường, hiếm có hành trình nào đẹp và bền bỉ như cách Anh Chị
+            vừa giữ trọn sự tử tế trong từng mối quan hệ, vừa kiên định dẫn dắt tập thể Bao Bì Nam Phương
+            vươn xa suốt hơn 17 năm qua.
+          </p>
+          <p>
+            Nhìn lại những khoảnh khắc tràn đầy nụ cười bên gia đình, những bước chân sẻ chia hướng về các em học sinh,
+            cùng tinh thần học hỏi không ngừng nghỉ, em thật sự trân quý nguồn năng lượng tích cực mà Anh Chị luôn lan tỏa.
+          </p>
+
+          <div class="poem-box">
+            Kính chúc Anh Chị vững vàng tay lái,<br />
+            Tâm an trí sáng, gặt hái thành công.<br />
+            Sức khỏe dồi dào, niềm vui đong đầy,<br />
+            Tổ ấm bình yên, xuân ngời hạnh phúc.<br />
+            Nam Phương tỏa sáng, vươn tầm cao mới,<br />
+            Đường dài phía trước rực rỡ vinh hoa!
+          </div>
+
+          <p>
+            Mong rằng món quà nhỏ này cùng giai điệu ấm áp của <em>“Mary's Boy Child”</em> sẽ mang đến cho Anh Chị
+            một phút giây thư giãn thật êm đềm, như một lời cảm ơn và lời chúc đại cát đại lợi gửi đến Anh Chị
+            cùng đại gia đình.
+          </p>
+
+          <div class="signature-block">
+            <div class="signature-label">Trân trọng kính chúc và tri ân,</div>
+            <div class="signature-name">Ngân Đỗ</div>
+            <a class="signature-phone" href="tel:0902652225">Điện thoại / Zalo: 0902.65.2225</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRANG LỘC 6: Kết Nối Facebook & Lời Hẹn -->
+    <section id="loc-6" class="loc-section alt-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="loc-pill">✦ Trang Lộc 6 • Kết Nối &amp; Lời Hẹn</span>
+          <h2 class="section-title">Kết Nối Facebook &amp; Lời Hẹn</h2>
+          <p class="section-subtitle">
+            Lưu giữ sợi dây kết nối thân tình để cùng đồng hành và sẻ chia thêm nhiều dấu ấn tốt đẹp phía trước.
+          </p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="connect-grid">
+          <div class="connect-card reveal">
+            <div class="connect-icon" aria-hidden="true">f</div>
+            <h3>Trang Facebook Cá Nhân</h3>
+            <p>
+              Ghé thăm trang Facebook chính chủ của Anh Chị Pham A Nam để tiếp tục cập nhật những khoảnh khắc ý nghĩa và hành trình mới.
+            </p>
+            <a
+              href="https://www.facebook.com/pham.anam.73"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold"
+            >
+              Kết Nối Facebook Chính Chủ
+            </a>
+          </div>
+
+          <div class="connect-card reveal">
+            <div class="connect-icon" aria-hidden="true">✉</div>
+            <h3>Thông Tin Người Gửi</h3>
+            <div class="sender-highlight">Ngân Đỗ</div>
+            <a class="sender-tel" href="tel:0902652225">0902.65.2225</a>
+            <p>Rất mong luôn giữ liên lạc và có thêm thật nhiều dịp đồng hành cùng Anh Chị trên chặng đường sắp tới.</p>
+            <div class="contact-stack">
+              <a href="tel:0902652225" class="btn-outline">Gọi Điện Ngay</a>
+              <a href="https://zalo.me/0902652225" target="_blank" rel="noopener noreferrer" class="btn-gold">Nhắn Zalo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Món quà gửi tặng đến Anh Chị - Chúc Anh Chị thêm thành công trên con đường phía trước</p>
+    <p class="footer-small">Thiết kế chuẩn 6 Trang Lộc • Gửi tặng từ Ngân Đỗ (0902.65.2225) • Nhạc nền: “Mary's Boy Child”</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Đóng">&times;</button>
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Ảnh trước">&#8249;</button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-caption" class="lb-caption"></p>
+    </div>
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Ảnh sau">&#8250;</button>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('welcome-overlay');
+      const openBtn = document.getElementById('open-gift-btn');
+      const audio = document.getElementById('bg-music');
+      const musicBtn = document.getElementById('music-toggle');
+      const fontDec = document.getElementById('font-dec');
+      const fontInc = document.getElementById('font-inc');
+
+      // Font scaling (elder-friendly, persisted in localStorage)
+      const scales = [0.90, 0.96, 1.00, 1.10, 1.22];
+      let scaleIdx = 2;
+      try {
+        const saved = localStorage.getItem('pham_anam_font_scale_idx');
+        if (saved !== null) {
+          const parsed = parseInt(saved, 10);
+          if (!Number.isNaN(parsed) && parsed >= 0 && parsed < scales.length) scaleIdx = parsed;
+        }
+      } catch (e) {}
+
+      function applyScale() {
+        document.documentElement.style.setProperty('--font-scale', scales[scaleIdx]);
+        try { localStorage.setItem('pham_anam_font_scale_idx', String(scaleIdx)); } catch (e) {}
+      }
+      applyScale();
+
+      fontDec.addEventListener('click', () => {
+        if (scaleIdx > 0) { scaleIdx--; applyScale(); }
+      });
+      fontInc.addEventListener('click', () => {
+        if (scaleIdx < scales.length - 1) { scaleIdx++; applyScale(); }
+      });
+
+      // Audio control with gentle fade-in + error-only chime fallback
+      let fadeTimer = null;
+      function updateMusicUI(isPlaying) {
+        musicBtn.classList.toggle('playing', isPlaying);
+        musicBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      }
+
+      function playChimeFallback() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + i * 0.18 + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.18 + 0.8);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.18);
+            osc.stop(ctx.currentTime + i * 0.18 + 0.85);
+          });
+        } catch (e) {}
+      }
+
+      function startMusicWithFade() {
+        if (!audio) return;
+        audio.volume = 0.08;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            updateMusicUI(true);
+            clearInterval(fadeTimer);
+            let vol = 0.08;
+            fadeTimer = setInterval(() => {
+              vol = Math.min(0.72, vol + 0.06);
+              audio.volume = vol;
+              if (vol >= 0.72) clearInterval(fadeTimer);
+            }, 120);
+          }).catch(() => {
+            updateMusicUI(false);
+            playChimeFallback();
+          });
+        } else {
+          updateMusicUI(!audio.paused);
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        startMusicWithFade();
+        overlay.classList.add('is-opening');
+        setTimeout(() => {
+          overlay.classList.add('is-hidden');
+        }, 980);
+      });
+
+      musicBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+        } else {
+          clearInterval(fadeTimer);
+          audio.pause();
+          updateMusicUI(false);
+        }
+      });
+
+      audio.addEventListener('play', () => updateMusicUI(true));
+      audio.addEventListener('pause', () => updateMusicUI(false));
+
+      // Scroll reveal & active navigation highlight
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => revObs.observe(el));
+
+        const sections = document.querySelectorAll('section[id^="loc-"]');
+        const navLinks = document.querySelectorAll('.loc-nav a');
+        const navObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+        sections.forEach((sec) => navObs.observe(sec));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // Lightbox Gallery
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-caption');
+      const lbItems = Array.from(document.querySelectorAll('.lightbox-item'));
+      let lbIdx = 0;
+
+      function showLb(idx) {
+        lbIdx = (idx + lbItems.length) % lbItems.length;
+        const item = lbItems[lbIdx];
+        lbImg.src = item.currentSrc || item.src;
+        lbImg.alt = item.alt || '';
+        lbCap.textContent = item.getAttribute('data-caption') || item.alt || '';
+        lb.classList.add('open');
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+      }
+
+      lbItems.forEach((item, idx) => {
+        item.addEventListener('click', () => showLb(idx));
+      });
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      document.getElementById('lb-prev').addEventListener('click', () => showLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => showLb(lbIdx + 1));
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+      });
+
+      // Lightweight 4D Golden Bokeh Particles
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('bokeh-canvas');
+      if (canvas && !prefersReduced) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const particles = [];
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 52)));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 2 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.15 - Math.random() * 0.28,
+            a: 0.16 + Math.random() * 0.28,
+          });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+            if (p.x < -12) p.x = w + 12;
+            if (p.x > w + 12) p.x = -12;
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+            grad.addColorStop(0, `rgba(217, 179, 92, ${p.a})`);
+            grad.addColorStop(1, 'rgba(217, 179, 92, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>
